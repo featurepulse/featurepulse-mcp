@@ -1,7 +1,7 @@
 {
   "name": "featurepulse",
   "description": "Prioritize feature requests by votes and revenue, plan changes and review roadmap updates after a release.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": { "name": "FeaturePulse", "url": "https://featurepul.se" },
   "homepage": "https://featurepul.se/integrations/claude-mcp",
   "repository": "https://github.com/featurepulse/featurepulse-mcp",
@@ -25,9 +25,7 @@
       "Turn the top request into a plan with acceptance tests.",
       "Compare this release with open requests and preview status changes."
     ],
-    "brandColor": "#635BFF",
-    "composerIcon": "./.claude-plugin/icon.png",
-    "logo": "./.claude-plugin/icon.png"
+    "brandColor": "#635BFF"
   },
   "extensions": {
     "com.openai": {
