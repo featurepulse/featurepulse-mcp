@@ -2,21 +2,7 @@
   "mcpServers": {
     "featurepulse": {
       "type": "http",
-      "url": "https://featurepul.se/api/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://featurepul.se/oauth/authorize",
-            "tokenUrl": "https://featurepul.se/oauth/token",
-            "registrationUrl": "https://featurepul.se/oauth/register",
-            "resource": "https://featurepul.se/api/mcp",
-            "baseScopes": ["feedback:read"],
-            "defaultScopes": ["feedback:read", "feedback:write"],
-            "client": { "mode": "dcr" }
-          }
-        }
-      }
+      "url": "https://featurepul.se/api/mcp"
     }
   }
 }
