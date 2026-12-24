@@ -2,7 +2,7 @@
   "name": "featurepulse",
   "displayName": "FeaturePulse",
   "description": "Prioritize feature requests by votes and revenue, plan changes and review roadmap updates after a release.",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": { "name": "FeaturePulse", "url": "https://featurepul.se" },
   "homepage": "https://featurepul.se/integrations/claude-mcp",
   "documentationUrl": "https://github.com/featurepulse/featurepulse-mcp/tree/main/plugins/featurepulse",
