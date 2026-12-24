@@ -1,0 +1,12 @@
+{
+  "name": "featurepulse-plugins",
+  "interface": { "displayName": "FeaturePulse" },
+  "plugins": [
+    {
+      "name": "featurepulse",
+      "source": { "source": "local", "path": "./plugins/featurepulse" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

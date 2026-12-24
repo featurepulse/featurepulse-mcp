@@ -2,9 +2,36 @@
 
 A Model Context Protocol (MCP) server for [FeaturePulse](https://featurepul.se) feedback management. Connect FeaturePulse to any MCP-compatible AI client to query feature requests, analyze MRR impact, and manage your product roadmap through natural language.
 
-## Features
+## FeaturePulse plugin for Codex and Claude Code
 
-- **5 Tools** — Feature requests, stats, search, grouping, and status updates
+Use the [FeaturePulse plugin](./plugins/featurepulse/README.md) to compare requests by votes and monthly revenue, turn a request into an implementation plan, or match release notes to requests and preview updates.
+
+### Codex CLI
+
+```sh
+codex plugin marketplace add featurepulse/featurepulse-mcp
+codex plugin add featurepulse@featurepulse-plugins
+```
+
+### Claude Code
+
+```text
+/plugin marketplace add featurepulse/featurepulse-mcp
+/plugin install featurepulse@featurepulse-plugins
+/reload-plugins
+```
+
+Start a new session, open `/mcp` and sign in to FeaturePulse. Choose the projects to share. Read-only access is the default. Enable **Allow updates** to review and apply changes to status, priority and public messages. Manage access in [Connected apps](https://featurepul.se/dashboard/connections).
+
+The plugin uses the hosted server at `https://featurepul.se/api/mcp` and requires FeaturePulse Enterprise. It includes five read tools and two optional update tools. No npm package or API key is needed for the plugin.
+
+## Local stdio server
+
+The sections below cover the separate `featurepulse-mcp` npm package for clients that run a local MCP process. If you installed the plugin, skip this setup.
+
+### Features
+
+- **Feedback tools** — Projects, feature requests, stats, search, grouping and status updates
 - **MRR Data** — Every request includes revenue impact from paying customers
 - **Search & Filter** — By status, priority, votes, or free-text search
 - **Write Access** — Update feature request status and priority directly
@@ -13,17 +40,17 @@ A Model Context Protocol (MCP) server for [FeaturePulse](https://featurepul.se) 
 
 - **Node.js** v18+
 - **MCP Client** — Claude Code, Claude Desktop, Cursor, Windsurf, or any MCP-compatible client
-- **FeaturePulse API Key** — Get one from your [FeaturePulse dashboard](https://featurepul.se/dashboard) under Project Settings
+- **FeaturePulse automation key** — Create a scoped key in [Connected apps](https://featurepul.se/dashboard/connections) with an Enterprise account
 
-## Quick Start with Claude Code
+## Local stdio setup with Claude Code
 
 The fastest way to start — run `npx` directly through Claude Code. No clone, no build.
 
 ### Step 1: Get Your API Key
 
 1. Go to your [FeaturePulse dashboard](https://featurepul.se/dashboard)
-2. Open **Project Settings**
-3. Copy your **API Key**
+2. Open **Connected apps** and choose **Create an automation key**
+3. Choose the projects and permissions, then copy the key shown once
 
 ### Step 2: Add the MCP Server
 
@@ -48,7 +75,7 @@ Ask Claude:
 List the available FeaturePulse tools.
 ```
 
-You should see 5 tools including `list_feature_requests` and `get_project_stats`.
+You should see tools including `list_feature_requests` and `get_project_stats`.
 
 ## Setup with Claude Desktop
 
@@ -76,6 +103,7 @@ Add the same configuration to your editor's MCP settings file. Both Cursor and W
 
 | Tool | Type | Description |
 |------|------|-------------|
+| `list_projects` | Read | Find projects available to the local server. |
 | `list_feature_requests` | Read | Browse and filter feature requests with MRR data. Filter by status, priority; sort by votes, MRR, or date. |
 | `get_project_stats` | Read | High-level overview — total requests, votes, MRR by status and priority. Top 10 by votes and MRR. |
 | `search_feedback` | Read | Full-text search across feature request titles. |
@@ -95,7 +123,7 @@ Add the same configuration to your editor's MCP settings file. Both Cursor and W
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `FEATUREPULSE_API_KEY` | Yes | Your project API key from the FeaturePulse dashboard |
+| `FEATUREPULSE_API_KEY` | Yes | Your scoped automation key from Connected apps |
 | `FEATUREPULSE_URL` | No | API base URL (defaults to `https://featurepul.se`) |
 
 ## How It Works
@@ -109,7 +137,7 @@ The MCP server communicates over stdio using JSON-RPC. When your AI assistant ca
 ## Development
 
 ```bash
-cd mcp-server
+cd featurepulse-mcp
 npm install
 npm run dev    # Run with tsx (auto-reload)
 npm run build  # Compile TypeScript
