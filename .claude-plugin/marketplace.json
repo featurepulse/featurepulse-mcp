@@ -1,0 +1,13 @@
+{
+  "name": "featurepulse-plugins",
+  "metadata": { "description": "Tools and skills for managing feedback in FeaturePulse." },
+  "owner": { "name": "FeaturePulse", "url": "https://featurepul.se" },
+  "plugins": [
+    {
+      "name": "featurepulse",
+      "source": "./plugins/featurepulse",
+      "description": "Prioritize feature requests, plan changes and review roadmap updates after a release.",
+      "category": "productivity"
+    }
+  ]
+}
