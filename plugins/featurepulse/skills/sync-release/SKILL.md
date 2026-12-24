@@ -15,11 +15,11 @@ Resolve the app with `list_projects` and use its `project_id` on every subsequen
 
 ## Apply only approved changes
 
-If the update tools are unavailable, return the proposed changes. For write access, the user can reconnect with **Allow updates**. Never ask for tokens or use a different connection to bypass permissions.
+Use only the FeaturePulse connection the user chose. If an update tool is unavailable or access is denied, show the proposed changes and stop. Never request additional access or ask the user to share secrets.
 
 Only change the requested fields. For example, marking a request as shipped sets `status` to `completed` and leaves `priority` alone. A status change can make a request visible in the app. Flag that effect before approval. A `status_message` is user-facing. Show its exact wording, keep private details out and use `null` only to clear a note deliberately. Omitting a field preserves it.
 
 - **One request.** `update_feature_status` writes immediately. Use `feature_request_id` only after the user has explicitly approved the exact target and changes. If the user authorized only a preview, leave the record untouched.
 - **Several requests.** Group by project, current status and identical changes. Call `bulk_update_feature_status` with up to 100 distinct `feature_request_ids`, their shared `expected_status` and the proposed fields. Omit `preview_id`. Show the returned project, request titles and IDs, current values and proposed changes. Wait for explicit user approval of that preview. Only then repeat the same arguments with the returned `preview_id`. If the selection, changes or underlying records change, obtain a fresh preview and approval. Never substitute a loop of immediate writes.
 
-Report the confirmed results, including `updated_count` and any `skipped_ids` for batches. If a tool call is declined or cancelled, stop. Do not retry it or use another tool to bypass the decision. After a technical failure or timeout, recheck the records before considering another attempt. Leave conflicts and skipped requests for review.
+Report the confirmed results, including `updated_count` and any `skipped_ids` for batches. If a tool call is declined or cancelled, stop. Do not retry the action or attempt it through a different tool. After a technical failure or timeout, recheck the records before considering another attempt. Leave conflicts and skipped requests for review.
