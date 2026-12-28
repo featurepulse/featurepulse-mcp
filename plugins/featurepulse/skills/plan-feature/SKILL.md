@@ -9,7 +9,7 @@ Use `list_projects` to resolve the app and pass its `project_id` to the feedback
 
 ## Establish the request
 
-Find the request with `search_feedback` using short title fragments, including likely synonyms. For a supplied UUID, match the exact ID in `list_feature_requests` results. Use `offset` and `limit` to page as needed. Search only covers titles and descriptions can be truncated to 200 characters.
+Find the request with `search_feedback` using short title fragments, including likely synonyms. For a supplied UUID, match the exact ID in `list_feature_requests` results. Use `offset` and `limit` to page as needed. Search covers titles only. Both tools normally show the first 200 characters of descriptions. Use `include_full_descriptions: true` on a small page of matches before deriving acceptance criteria from longer requests.
 
 Identify the user's goal and the behavior that would satisfy it. Cite the request title and ID. Compare related requests for conflicting needs and already completed work. Use votes, paying votes and MRR to explain demand where relevant. Keep any inferred requirements separate from what people actually asked for.
 
