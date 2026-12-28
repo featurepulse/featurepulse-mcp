@@ -5,7 +5,7 @@ Use [FeaturePulse](https://featurepul.se) to prioritize feature requests by vote
 | Choose one setup | Authentication | What you get |
 | --- | --- | --- |
 | [Plugin for Codex or Claude Code](#install-the-plugin) | Browser sign-in | Three skills, five read tools and two optional update tools, including batch previews |
-| [Local MCP server](#local-mcp-server) for clients that require stdio | Scoped automation key | Five read tools and a single-request update tool via npm |
+| [Local MCP server](#local-mcp-server) for clients that require stdio | Scoped automation key | Five read tools and two optional update tools, including batch previews |
 
 ## Install the plugin
 
@@ -63,7 +63,7 @@ Skip this section if you installed the plugin. The [npm package](https://www.npm
   "mcpServers": {
     "featurepulse": {
       "command": "npx",
-      "args": ["-y", "featurepulse-mcp@1.0.2"]
+      "args": ["-y", "featurepulse-mcp@1.0.3"]
     }
   }
 }
@@ -72,12 +72,16 @@ Skip this section if you installed the plugin. The [npm package](https://www.npm
 For Claude Code, if you already supply the key through the environment, register the same process from your terminal.
 
 ```sh
-claude mcp add --transport stdio --scope user featurepulse -- npx -y featurepulse-mcp@1.0.2
+claude mcp add --transport stdio --scope user featurepulse -- npx -y featurepulse-mcp@1.0.3
 ```
 
 The optional `FEATUREPULSE_URL` sets the API origin and defaults to `https://featurepul.se`. Only use a trusted origin because the process sends your key there.
 
+When upgrading from 1.0.2, update the version in your client configuration and restart the client. The local server checks project access on startup. If your key covers several projects, provide the project ID explicitly. Automatic selection requires the current directory name to match a project name after ignoring case, spaces, hyphens and underscores.
+
 ## MCP tools
+
+Both list and search return a 200-character preview by default. To read a longer request, pass `include_full_descriptions: true` on a small page of results. The detected title language is a hint for replies. It reads `unknown` when no detection is available.
 
 | Tool | Purpose |
 | --- | --- |
@@ -87,12 +91,12 @@ The optional `FEATUREPULSE_URL` sets the API origin and defaults to `https://fea
 | `search_feedback` | Find requests by title. |
 | `analyze_feedback_by_group` | Compare request counts and MRR by status or priority. |
 | `update_feature_status` | Immediately update one request’s status, priority or public message with write access. |
-| `bulk_update_feature_status` | Preview and confirm a change for up to 100 requests in one project. Available on the hosted server only. |
+| `bulk_update_feature_status` | Preview a change for up to 100 requests with the same status in one project. Confirm the reviewed change with the returned preview ID. |
 
 ## Access and support
 
 - **Missing project?** Open [Connected apps](https://featurepul.se/dashboard/connections) and check **Manage → Project access**. For the local server, verify that the client passes the automation key to the process.
-- **Updates unavailable?** Check the connection’s permissions. The local package advertises the update tool even when the API will deny a write. You can revoke any connection in Connected apps.
+- **Updates unavailable?** Check the connection’s permissions. The hosted server and local version 1.0.3 show both update tools only with write access. You can revoke any connection in Connected apps.
 - **Need help?** [Open an issue](https://github.com/featurepulse/featurepulse-mcp/issues) with your client version, setup method and a redacted example. Report security issues [privately](./SECURITY.md).
 
 Feedback can include personal information. Review your AI provider’s data controls before sharing a project. See the [FeaturePulse privacy policy](https://featurepul.se/privacy-policy) and [terms](https://featurepul.se/tos).

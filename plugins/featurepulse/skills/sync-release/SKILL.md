@@ -10,7 +10,7 @@ Resolve the app with `list_projects` and use its `project_id` on every subsequen
 ## Match what shipped
 
 - Use the release evidence the user identifies. A merged PR alone cannot establish App Store availability. Distinguish work in a branch, TestFlight and a public release when that matters to the request.
-- Search with `search_feedback` using short title fragments. Check IDs, current status, priority and description excerpts with `list_feature_requests`. Search covers titles only. Descriptions may be truncated. Collect all target IDs before updates can shift filtered pages.
+- Search with `search_feedback` using short title fragments. Check IDs, current status, priority and descriptions with `list_feature_requests`. Search covers titles only. Use `include_full_descriptions: true` on either tool to check truncated matches. Treat detected title language as a hint and check the full text before drafting a localized reply. Collect all target IDs before updates can shift filtered pages.
 - Match each request to the behavior delivered. Show the evidence and set partial or ambiguous matches aside for review. Skip unchanged requests. For a review or draft, stop at the proposed changes. If the user requests a server preview, follow the batch preview steps even for one request and stop before applying it.
 
 ## Apply only approved changes
