@@ -52,7 +52,7 @@ Monthly recurring revenue (MRR) reflects the subscription value associated with 
 
 ## Local MCP server
 
-Skip this section if you installed the plugin. The local process calls the FeaturePulse API over HTTPS. It requires Node.js 18 or later and npm. The commands below install the packaged server directly from the [GitHub release](https://github.com/featurepulse/featurepulse-mcp/releases/tag/v1.0.3).
+Skip this section if you installed the plugin. The [npm package](https://www.npmjs.com/package/featurepulse-mcp) runs a local process that calls the FeaturePulse API over HTTPS. It requires Node.js 18 or later and npm.
 
 1. In [Connected apps](https://featurepul.se/dashboard/connections), select **Create an automation key**. Choose the minimum projects and permissions you need. A single project is simplest for local use.
 2. Use your client’s secret manager or a private environment variable to supply `FEATUREPULSE_API_KEY` to the child process. Keep the key out of shared configuration, chat and shell history.
@@ -63,10 +63,7 @@ Skip this section if you installed the plugin. The local process calls the Featu
   "mcpServers": {
     "featurepulse": {
       "command": "npx",
-      "args": [
-        "-y",
-        "https://github.com/featurepulse/featurepulse-mcp/releases/download/v1.0.3/featurepulse-mcp-1.0.3.tgz"
-      ]
+      "args": ["-y", "featurepulse-mcp@1.0.3"]
     }
   }
 }
@@ -75,13 +72,14 @@ Skip this section if you installed the plugin. The local process calls the Featu
 For Claude Code, if you already supply the key through the environment, register the same process from your terminal.
 
 ```sh
-claude mcp add --transport stdio --scope user featurepulse -- npx -y \
-  https://github.com/featurepulse/featurepulse-mcp/releases/download/v1.0.3/featurepulse-mcp-1.0.3.tgz
+claude mcp add --transport stdio --scope user featurepulse -- npx -y featurepulse-mcp@1.0.3
 ```
 
 The optional `FEATUREPULSE_URL` sets the API origin and defaults to `https://featurepul.se`. Only use a trusted origin because the process sends your key there.
 
-When upgrading from 1.0.2, replace the package argument in your client configuration with the URL above and restart the client. The local server checks project access on startup. If your key covers several projects, provide the project ID explicitly. Automatic selection requires the current directory name to match a project name after ignoring case, spaces, hyphens and underscores.
+If your configuration uses the 1.0.3 GitHub release archive, it already runs the same server. When upgrading from 1.0.2, update the package argument to `featurepulse-mcp@1.0.3` and restart the client.
+
+The local server checks project access on startup. If your key covers several projects, provide the project ID explicitly. Automatic selection requires the current directory name to match a project name after ignoring case, spaces, hyphens and underscores.
 
 ## MCP tools
 
