@@ -6,7 +6,7 @@
     {
       "name": "featurepulse",
       "source": "./plugins/featurepulse",
-      "description": "Prioritize feature requests, plan changes and review roadmap updates after a release.",
+      "description": "Prioritize feedback, review pending requests one at a time, plan changes and track releases.",
       "category": "productivity"
     }
   ]

@@ -60,6 +60,6 @@ const apiFetch: import("./tools.js").McpApiFetch = async (
 const connection = await apiFetch("/projects");
 const server = createFeaturePulseServer(
   apiFetch,
-  connection.scopes?.includes("feedback:write") === true,
+  Array.isArray(connection.scopes) ? connection.scopes : undefined,
 );
 await server.connect(new StdioServerTransport());

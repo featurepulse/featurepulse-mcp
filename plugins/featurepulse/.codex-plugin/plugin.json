@@ -1,7 +1,7 @@
 {
   "name": "featurepulse",
-  "description": "Prioritize feature requests by votes and revenue, plan changes and review roadmap updates after a release.",
-  "version": "1.0.6",
+  "description": "Prioritize feedback, review pending requests one at a time, plan changes and track releases.",
+  "version": "1.0.8",
   "author": { "name": "FeaturePulse", "url": "https://featurepul.se" },
   "homepage": "https://featurepul.se/integrations/claude-mcp",
   "repository": "https://github.com/featurepulse/featurepulse-mcp",
@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "FeaturePulse",
     "shortDescription": "Prioritize feature requests",
-    "longDescription": "Compare votes and monthly revenue behind feature requests, turn feedback into an implementation plan, and review which requests a release addressed. Connect a FeaturePulse Enterprise account and choose the projects to share. Updates require write access.",
+    "longDescription": "Compare votes and monthly revenue behind feature requests, turn feedback into an implementation plan, and review which requests a release addressed. Connect a FeaturePulse Enterprise account and choose the projects to share. Review a pending title or description in chat before saving. Editing text and changing status require separate permissions.",
     "developerName": "FeaturePulse",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
@@ -29,11 +29,11 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "Prioritize requests, plan features and review release updates with scoped FeaturePulse access.",
+        "release_notes": "Language hints now favor informative descriptions. Check the full request before drafting a localized reply.",
         "translations": {
           "fr-FR": {
             "subtitle": "Priorisez les demandes",
-            "description": "Comparez les votes et les revenus mensuels associés aux demandes, préparez un plan d’implémentation et vérifiez quelles demandes ont été traitées dans une version. Choisissez les projets à partager depuis votre compte FeaturePulse Enterprise. Les mises à jour nécessitent une autorisation d’écriture."
+            "description": "Comparez les votes et les revenus mensuels associés aux demandes, préparez un plan d’implémentation et vérifiez quelles demandes ont été traitées dans une version. Choisissez les projets à partager depuis votre compte FeaturePulse Enterprise. Relisez chaque titre et description avant de confirmer une modification. La révision du texte et le changement de statut nécessitent des autorisations distinctes."
           }
         }
       }
