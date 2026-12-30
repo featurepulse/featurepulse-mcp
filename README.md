@@ -4,8 +4,8 @@ Use [FeaturePulse](https://featurepul.se) to prioritize feature requests by vote
 
 | Choose one setup | Authentication | What you get |
 | --- | --- | --- |
-| [Plugin for Codex or Claude Code](#install-the-plugin) | Browser sign-in | Three skills, five read tools and two optional update tools, including batch previews |
-| [Local MCP server](#local-mcp-server) for clients that require stdio | Scoped automation key | Five read tools and two optional update tools, including batch previews |
+| [Plugin for Codex or Claude Code](#install-the-plugin) | Browser sign-in | Three skills, five read tools, two optional status tools and a separate text editor |
+| [Local MCP server](#local-mcp-server) for clients that require stdio | Scoped automation key | Five read tools, two optional status tools and a separate text editor |
 
 ## Install the plugin
 
@@ -31,7 +31,7 @@ Run inside Claude Code.
 ### Connect and check access
 
 1. Start a new session and open `/mcp`. Select FeaturePulse and sign in through your browser.
-2. Choose the projects to share. Leave **Allow updates** off to start in read-only mode.
+2. Choose the projects to share. Leave both optional permissions off for read-only access.
 3. Ask **“Which FeaturePulse projects can you see?”** Check that the answer matches your selection.
 
 The [plugin](./plugins/featurepulse/README.md) connects to `https://featurepul.se/api/mcp`. It requires no local server or API key. If you already configured this URL manually, keep just one connection active to avoid using the wrong permissions.
@@ -46,9 +46,17 @@ These examples use a fictional app. Replace Trail Journal and the feature names 
 | `plan-feature` | “Find the Offline maps request. Inspect this repository and propose acceptance criteria and tests.” |
 | `sync-release` | “Trail Journal 2.1 shipped GPX export. Match the release to open requests and draft status changes for review.” |
 
-The first two skills are read-only. To apply changes, reconnect and enable **Allow updates**. The release skill asks you to approve the targets and changes. For a batch, it shows a server preview before applying the updates. Changing a status can make a request visible in the app. Status messages are public.
+Ranking and planning are read-only. To change statuses, priorities or public messages, reconnect and enable **Allow updates**. The release skill asks you to approve each proposal and shows a server preview for batch changes. Changing a status can make a request visible in the app.
 
 Monthly recurring revenue (MRR) reflects the subscription value associated with voters. A subscriber can vote for several requests, so adding their MRR across requests can count the same revenue more than once.
+
+## Review a pending request
+
+Reconnect with **Allow title and description edits** or create an automation key with that permission. You can grant it independently of **Allow updates**. Only pending requests without a linked GitHub issue qualify.
+
+> Review the vague titles in Trail Journal. Show the full original and proposed wording for one request at a time. Wait for my decision before moving on.
+
+Choose **Save edit**, **Revise** or **Skip** in chat. Each revision gets a new preview. Saving keeps the request pending. Use a trusted client because it asks for confirmation and can submit both the preview and the save.
 
 ## Local MCP server
 
@@ -63,7 +71,7 @@ Skip this section if you installed the plugin. The [npm package](https://www.npm
   "mcpServers": {
     "featurepulse": {
       "command": "npx",
-      "args": ["-y", "featurepulse-mcp@1.0.3"]
+      "args": ["-y", "featurepulse-mcp@1.0.4"]
     }
   }
 }
@@ -72,18 +80,18 @@ Skip this section if you installed the plugin. The [npm package](https://www.npm
 For Claude Code, if you already supply the key through the environment, register the same process from your terminal.
 
 ```sh
-claude mcp add --transport stdio --scope user featurepulse -- npx -y featurepulse-mcp@1.0.3
+claude mcp add --transport stdio --scope user featurepulse -- npx -y featurepulse-mcp@1.0.4
 ```
 
 The optional `FEATUREPULSE_URL` sets the API origin and defaults to `https://featurepul.se`. Only use a trusted origin because the process sends your key there.
 
-If your configuration uses the 1.0.3 GitHub release archive, it already runs the same server. When upgrading from 1.0.2, update the package argument to `featurepulse-mcp@1.0.3` and restart the client.
+To upgrade from an older version or a GitHub release archive, set the package argument to `featurepulse-mcp@1.0.4` and restart the client.
 
 The local server checks project access on startup. If your key covers several projects, provide the project ID explicitly. Automatic selection requires the current directory name to match a project name after ignoring case, spaces, hyphens and underscores.
 
 ## MCP tools
 
-Both list and search return a 200-character preview by default. To read a longer request, pass `include_full_descriptions: true` on a small page of results. The detected title language is a hint for replies. It reads `unknown` when no detection is available.
+Both list and search return a 200-character preview by default. To read a longer request, pass `include_full_descriptions: true` on a small page of results. The cached language hint favors an informative description, then the title. It shows `unknown` when neither is available. Older hints may reflect the title alone. Listing and searching never trigger translation. Check the full text before choosing a reply language.
 
 | Tool | Purpose |
 | --- | --- |
@@ -94,11 +102,12 @@ Both list and search return a 200-character preview by default. To read a longer
 | `analyze_feedback_by_group` | Compare request counts and MRR by status or priority. |
 | `update_feature_status` | Immediately update one request’s status, priority or public message with write access. |
 | `bulk_update_feature_status` | Preview a change for up to 100 requests with the same status in one project. Confirm the reviewed change with the returned preview ID. |
+| `update_feature_request` | Preview a title or description edit for one eligible request. After approval, repeat the exact proposal with its preview ID to save it. |
 
 ## Access and support
 
 - **Missing project?** Open [Connected apps](https://featurepul.se/dashboard/connections) and check **Manage → Project access**. For the local server, verify that the client passes the automation key to the process.
-- **Updates unavailable?** Check the connection’s permissions. The hosted server and local version 1.0.3 show both update tools only with write access. You can revoke any connection in Connected apps.
+- **Updates unavailable?** Check the connection’s permissions. The hosted server and local version 1.0.4 list only the tools your connection permits. Updating the plugin or package preserves existing permissions. You can revoke any connection in Connected apps.
 - **Need help?** [Open an issue](https://github.com/featurepulse/featurepulse-mcp/issues) with your client version, setup method and a redacted example. Report security issues [privately](./SECURITY.md).
 
 Feedback can include personal information. Review your AI provider’s data controls before sharing a project. See the [FeaturePulse privacy policy](https://featurepul.se/privacy-policy) and [terms](https://featurepul.se/tos).
