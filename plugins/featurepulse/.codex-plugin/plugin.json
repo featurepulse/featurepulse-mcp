@@ -1,7 +1,7 @@
 {
   "name": "featurepulse",
   "description": "Prioritize feedback, review pending requests one at a time, plan changes and track releases.",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "author": { "name": "FeaturePulse", "url": "https://featurepul.se" },
   "homepage": "https://featurepul.se/integrations/claude-mcp",
   "repository": "https://github.com/featurepulse/featurepulse-mcp",
@@ -29,7 +29,7 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "Language hints now favor informative descriptions. Check the full request before drafting a localized reply.",
+        "release_notes": "The MCP server and both plugins now share one release number, making it easier to check which version is installed.",
         "translations": {
           "fr-FR": {
             "subtitle": "Priorisez les demandes",

@@ -2,7 +2,7 @@
   "name": "featurepulse",
   "displayName": "FeaturePulse",
   "description": "Prioritize feedback, review pending requests one at a time, plan changes and track releases.",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "author": { "name": "FeaturePulse", "url": "https://featurepul.se" },
   "homepage": "https://featurepul.se/integrations/claude-mcp",
   "documentationUrl": "https://github.com/featurepulse/featurepulse-mcp/tree/main/plugins/featurepulse",

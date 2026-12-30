@@ -7,6 +7,12 @@ Use [FeaturePulse](https://featurepul.se) to prioritize feature requests by vote
 | [Plugin for Codex or Claude Code](#install-the-plugin) | Browser sign-in | Three skills, five read tools, two optional status tools and a separate text editor |
 | [Local MCP server](#local-mcp-server) for clients that require stdio | Scoped automation key | Five read tools, two optional status tools and a separate text editor |
 
+## Release versions
+
+Starting with 1.1.0, the hosted MCP server, the npm package and both plugins use the same release number. Check the plugin version in Codex or Claude Code. For the server version, check `serverInfo.version` in the MCP initialization response.
+
+The hosted server updates on deployment. Update your plugin through its marketplace and restart the client to load the new skills. If you run a local server, use the [versioned command below](#local-mcp-server). Earlier versions used separate numbers.
+
 ## Install the plugin
 
 ### Codex CLI
@@ -71,7 +77,7 @@ Skip this section if you installed the plugin. The [npm package](https://www.npm
   "mcpServers": {
     "featurepulse": {
       "command": "npx",
-      "args": ["-y", "featurepulse-mcp@1.0.4"]
+      "args": ["-y", "featurepulse-mcp@1.1.0"]
     }
   }
 }
@@ -80,12 +86,12 @@ Skip this section if you installed the plugin. The [npm package](https://www.npm
 For Claude Code, if you already supply the key through the environment, register the same process from your terminal.
 
 ```sh
-claude mcp add --transport stdio --scope user featurepulse -- npx -y featurepulse-mcp@1.0.4
+claude mcp add --transport stdio --scope user featurepulse -- npx -y featurepulse-mcp@1.1.0
 ```
 
 The optional `FEATUREPULSE_URL` sets the API origin and defaults to `https://featurepul.se`. Only use a trusted origin because the process sends your key there.
 
-To upgrade from an older version or a GitHub release archive, set the package argument to `featurepulse-mcp@1.0.4` and restart the client.
+To upgrade from an older version or a GitHub release archive, set the package argument to `featurepulse-mcp@1.1.0` and restart the client.
 
 The local server checks project access on startup. If your key covers several projects, provide the project ID explicitly. Automatic selection requires the current directory name to match a project name after ignoring case, spaces, hyphens and underscores.
 
@@ -107,7 +113,7 @@ Both list and search return a 200-character preview by default. To read a longer
 ## Access and support
 
 - **Missing project?** Open [Connected apps](https://featurepul.se/dashboard/connections) and check **Manage → Project access**. For the local server, verify that the client passes the automation key to the process.
-- **Updates unavailable?** Check the connection’s permissions. The hosted server and local version 1.0.4 list only the tools your connection permits. Updating the plugin or package preserves existing permissions. You can revoke any connection in Connected apps.
+- **Updates unavailable?** Check the connection’s permissions. The hosted and local servers list only the tools your connection permits. Updating the plugin or package preserves existing permissions. You can revoke any connection in Connected apps.
 - **Need help?** [Open an issue](https://github.com/featurepulse/featurepulse-mcp/issues) with your client version, setup method and a redacted example. Report security issues [privately](./SECURITY.md).
 
 Feedback can include personal information. Review your AI provider’s data controls before sharing a project. See the [FeaturePulse privacy policy](https://featurepul.se/privacy-policy) and [terms](https://featurepul.se/tos).
@@ -115,6 +121,8 @@ Feedback can include personal information. Review your AI provider’s data cont
 ## Contributing
 
 If you change an MCP tool, check its name, inputs, permissions and results against the [Codex and Claude skills](./plugins/featurepulse/skills). Update the affected examples and both plugin manifests together. Test read-only access and any write confirmation with fictional data. Keep credentials, customer content, account identifiers and private logs out of issues and pull requests.
+
+For a release, match the version in `package.json`, `package-lock.json` and both manifests under `plugins/featurepulse/`. Update the example commands in this guide. Run `npm run build` to compare the package and plugin versions. The release workflow sets `RELEASE_TAG` so the same build checks the tag and both lockfile versions before publishing to npm.
 
 ### Develop the local server
 

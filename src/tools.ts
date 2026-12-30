@@ -277,6 +277,7 @@ const WRITE_SCOPES = new Map([
 
 export function createFeaturePulseServer(
   apiFetch: McpApiFetch,
+  version: string,
   grantedScopes: readonly string[] = ["feedback:read"],
   transport: "stdio" | "http" = "stdio",
 ) {
@@ -487,7 +488,7 @@ export function createFeaturePulseServer(
   }
 
   const server = new Server(
-    { name: "featurepulse", version: "1.0.4" },
+    { name: "featurepulse", version },
     { capabilities: { tools: {} } },
   );
 
