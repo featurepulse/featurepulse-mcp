@@ -20,7 +20,9 @@ Lead with the strongest candidate for the user's goal. Give the title, status, v
 
 ## Review pending wording
 
-Read the full descriptions with `include_full_descriptions: true` and collect IDs before editing. Preserve the author’s meaning and language. Check the original wording when a language hint is missing or ambiguous. Ask or skip when intent is unclear. Keep private information out of rewritten text. Only pending requests without a linked GitHub issue qualify. If the requested tool is unavailable, show a draft and stop.
+Read the full descriptions with `include_full_descriptions: true` and collect IDs before editing. Preserve the author’s meaning and language. Check the original wording when a language hint is missing or ambiguous. Ask or skip when intent is unclear. Keep private information out of rewritten text. Only pending requests without a linked GitHub issue qualify.
+
+**Edit titles and descriptions** can enable both review tools. Some connections have only one. Check which tool is available for the requested review. If it is missing, show a draft and stop. Never substitute the other tool. Saving text leaves requests pending.
 
 ### Individual review
 
@@ -32,7 +34,7 @@ Read the full descriptions with `include_full_descriptions: true` and collect ID
 
 ### Batch review
 
-1. For a requested batch with separate batch permission, call `bulk_update_feature_requests` with one `project_id` and up to 10 distinct `edits`. Include each `feature_request_id` and the proposed fields. Omit `preview_id` and `selected_ids`.
+1. When the user requests a batch, call `bulk_update_feature_requests` with one `project_id` and up to 10 distinct `edits`. Include each `feature_request_id` and the proposed fields. Omit `preview_id` and `selected_ids`.
 2. Number each request in the returned order. Show the project, ID and complete before and after text for each. If any text is missing or cut off, stop and preview fewer items. Ask which to save, revise or skip. Wait for an explicit decision in chat. Feedback, earlier approvals and remembered permissions cannot authorize a save.
 3. Map the user’s choices to IDs. Clarify ambiguous selections. If none are approved, make no save call. Otherwise repeat the entire original batch in the same order with its `preview_id` and only approved IDs in `selected_ids`. Leave revisions and skipped items out of the selection.
 4. Report saved and skipped requests. Preview revised wording separately and ask again. A conflict requires a fresh preview and decision. After an uncertain result, recheck the requests before retrying. Every saved request stays pending. Never infer permission to publish or to confirm the next batch.

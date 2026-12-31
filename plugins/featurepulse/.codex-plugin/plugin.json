@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "FeaturePulse",
     "shortDescription": "Prioritize feature requests",
-    "longDescription": "Compare votes and monthly revenue behind feature requests, turn feedback into an implementation plan, and review which requests a release addressed. Connect a FeaturePulse Enterprise account and choose the projects to share. Review up to ten pending edits in chat and save only the ones you choose. Individual edits, batch edits and status changes have separate permissions.",
+    "longDescription": "Compare votes and monthly revenue behind feature requests, turn feedback into an implementation plan, and review which requests a release addressed. Connect a FeaturePulse Enterprise account and choose the projects to share. Enable text editing to review up to ten pending requests in chat and save only the edits you choose. Publishing requires separate permission to manage statuses and priorities.",
     "developerName": "FeaturePulse",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
@@ -33,7 +33,7 @@
         "translations": {
           "fr-FR": {
             "subtitle": "Priorisez les demandes",
-            "description": "Comparez les votes et les revenus mensuels associés aux demandes, préparez un plan d’implémentation et vérifiez quelles demandes ont été traitées dans une version. Choisissez les projets à partager depuis votre compte FeaturePulse Enterprise. Relisez jusqu’à dix propositions à la fois et choisissez celles à enregistrer. Les modifications individuelles, les modifications par lot et les changements de statut nécessitent des autorisations distinctes."
+            "description": "Comparez les votes et les revenus mensuels associés aux demandes, préparez un plan d’implémentation et vérifiez quelles demandes ont été traitées dans une version. Choisissez les projets à partager depuis votre compte FeaturePulse Enterprise. Activez la modification des titres et des descriptions pour relire jusqu’à dix demandes en attente et choisir les modifications à enregistrer. Pour publier une demande, il faut une autorisation distincte de gestion des statuts et des priorités."
           }
         }
       }

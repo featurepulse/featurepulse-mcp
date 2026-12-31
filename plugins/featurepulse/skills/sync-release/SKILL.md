@@ -15,7 +15,7 @@ Resolve the app with `list_projects` and use its `project_id` on every subsequen
 
 ## Apply only approved changes
 
-Use only the FeaturePulse connection the user chose. If an update tool is unavailable or access is denied, show the proposed changes and stop. Never request additional access or ask the user to share secrets.
+Use only the FeaturePulse connection the user chose. Status, priority and public message changes require **Manage statuses and priorities**. If an update tool is unavailable or access is denied, show the proposed changes and stop. Never request additional access or ask the user to share secrets.
 
 For title or description edits, follow the separate individual or batch review in `prioritize-feedback`. Never put those edits in a status call or treat approval of an edit as permission to publish.
 

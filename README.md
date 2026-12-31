@@ -42,6 +42,20 @@ Run inside Claude Code.
 
 The [plugin](./plugins/featurepulse/README.md) connects to `https://featurepul.se/api/mcp`. It requires no local server or API key. If you already configured this URL manually, keep just one connection active to avoid using the wrong permissions.
 
+### Choose permissions
+
+**Read feedback** is always required. The two optional switches are independent and off by default.
+
+| Permission | What it allows | MCP scopes |
+| --- | --- | --- |
+| **Read feedback** | View requests, votes and revenue insights for shared projects. | `feedback:read` |
+| **Edit titles and descriptions** | Review one pending request at a time or up to ten together. Saving text keeps requests pending and cannot publish them. | `feedback:edit` for individual edits and `feedback:bulk_edit` for batches |
+| **Manage statuses and priorities** | Change statuses, priorities and public status messages. A status change can make a request visible in the app. | `feedback:write` |
+
+One editing switch covers both text tools for new automation keys and for OAuth clients that request both scopes. The consent screen shows only the permissions the client requests. If it requests just one text tool, the switch describes and enables only that tool.
+
+Existing connections and keys keep their original permissions. To add batch editing, reconnect with a client that requests batch edits or create a new automation key. Enable **Edit titles and descriptions** and check that the description includes batches.
+
 ## Try the three skills
 
 These examples use a fictional app. Replace Trail Journal and the feature names with your own.
@@ -52,13 +66,13 @@ These examples use a fictional app. Replace Trail Journal and the feature names 
 | `plan-feature` | “Find the Offline maps request. Inspect this repository and propose acceptance criteria and tests.” |
 | `sync-release` | “Trail Journal 2.1 shipped GPX export. Match the release to open requests and draft status changes for review.” |
 
-Ranking and planning are read-only. To change statuses, priorities or public messages, reconnect and enable **Allow updates**. The release skill asks you to approve each proposal and shows a server preview for batch changes. Changing a status can make a request visible in the app.
+Ranking and planning are read-only. The release skill asks you to approve each proposal and shows a server preview for batch changes.
 
 Monthly recurring revenue (MRR) reflects the subscription value associated with voters. A subscriber can vote for several requests, so adding their MRR across requests can count the same revenue more than once.
 
 ## Review a pending request
 
-Reconnect with **Allow title and description edits** or create an automation key with that permission. You can grant it independently of **Allow updates**. Only pending requests without a linked GitHub issue qualify.
+Only pending requests without a linked GitHub issue qualify for text editing.
 
 > Review the vague titles in Trail Journal. Show the full original and proposed wording for one request at a time. Wait for my decision before moving on.
 
@@ -66,19 +80,17 @@ Choose **Save edit**, **Revise** or **Skip** in chat. Each revision gets a new p
 
 ### Review a batch of edits
 
-Reconnect and select **Allow batch edits to titles and descriptions**, or create an automation key with that permission. Your current connection keeps its original access. A client that requests specific scopes needs `feedback:read` and `feedback:bulk_edit`.
-
 > Find five vague titles among the pending requests in Trail Journal. Number the requests and preview each original and proposed title and description. Wait for me to choose which to save.
 
 After reviewing the full preview, try “Save 1 and 4, revise 2, skip the rest.” Only 1 and 4 should change. Review revised wording in a new preview. If nothing looks right, skip the whole batch.
 
-Each batch covers up to ten pending requests in one project. Requests linked to GitHub issues are excluded. A conflict requires a fresh preview. The selected edits save together and stay pending. Publishing is a separate action with **Allow updates**.
+Each batch covers up to ten eligible requests in one project. A conflict requires a fresh preview. The selected edits save together and stay pending. Publishing requires a separate decision and **Manage statuses and priorities**.
 
 ## Local MCP server
 
 Skip this section if you installed the plugin. The [npm package](https://www.npmjs.com/package/featurepulse-mcp) runs a local process that calls the FeaturePulse API over HTTPS. It requires Node.js 18 or later and npm.
 
-1. In [Connected apps](https://featurepul.se/dashboard/connections), select **Create an automation key**. Choose the minimum projects and permissions you need. A single project is simplest for local use.
+1. In [Connected apps](https://featurepul.se/dashboard/connections), select **Create an automation key**. Choose the minimum projects and [permissions](#choose-permissions) you need. A single project is simplest for local use.
 2. Use your client’s secret manager or a private environment variable to supply `FEATUREPULSE_API_KEY` to the child process. Keep the key out of shared configuration, chat and shell history.
 3. Configure the stdio command below. Restart the client and ask for a summary of your project.
 
