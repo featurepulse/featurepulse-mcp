@@ -4,8 +4,8 @@ Use [FeaturePulse](https://featurepul.se) to prioritize feature requests by vote
 
 | Choose one setup | Authentication | What you get |
 | --- | --- | --- |
-| [Plugin for Codex or Claude Code](#install-the-plugin) | Browser sign-in | Three skills, five read tools, two optional status tools and a separate text editor |
-| [Local MCP server](#local-mcp-server) for clients that require stdio | Scoped automation key | Five read tools, two optional status tools and a separate text editor |
+| [Plugin for Codex or Claude Code](#install-the-plugin) | Browser sign-in | Three skills, five read tools, two optional status tools and individual or batch text edits |
+| [Local MCP server](#local-mcp-server) for clients that require stdio | Scoped automation key | Five read tools, two optional status tools and individual or batch text edits |
 
 ## Release versions
 
@@ -37,7 +37,7 @@ Run inside Claude Code.
 ### Connect and check access
 
 1. Start a new session and open `/mcp`. Select FeaturePulse and sign in through your browser.
-2. Choose the projects to share. Leave both optional permissions off for read-only access.
+2. Choose the projects to share. Leave all optional permissions off for read-only access.
 3. Ask **“Which FeaturePulse projects can you see?”** Check that the answer matches your selection.
 
 The [plugin](./plugins/featurepulse/README.md) connects to `https://featurepul.se/api/mcp`. It requires no local server or API key. If you already configured this URL manually, keep just one connection active to avoid using the wrong permissions.
@@ -63,6 +63,16 @@ Reconnect with **Allow title and description edits** or create an automation key
 > Review the vague titles in Trail Journal. Show the full original and proposed wording for one request at a time. Wait for my decision before moving on.
 
 Choose **Save edit**, **Revise** or **Skip** in chat. Each revision gets a new preview. Saving keeps the request pending. Use a trusted client because it asks for confirmation and can submit both the preview and the save.
+
+### Review a batch of edits
+
+Reconnect and select **Allow batch edits to titles and descriptions**, or create an automation key with that permission. Your current connection keeps its original access. A client that requests specific scopes needs `feedback:read` and `feedback:bulk_edit`.
+
+> Find five vague titles among the pending requests in Trail Journal. Number the requests and preview each original and proposed title and description. Wait for me to choose which to save.
+
+After reviewing the full preview, try “Save 1 and 4, revise 2, skip the rest.” Only 1 and 4 should change. Review revised wording in a new preview. If nothing looks right, skip the whole batch.
+
+Each batch covers up to ten pending requests in one project. Requests linked to GitHub issues are excluded. A conflict requires a fresh preview. The selected edits save together and stay pending. Publishing is a separate action with **Allow updates**.
 
 ## Local MCP server
 
@@ -97,7 +107,7 @@ The local server checks project access on startup. If your key covers several pr
 
 ## MCP tools
 
-Both list and search return a 200-character preview by default. To read a longer request, pass `include_full_descriptions: true` on a small page of results. The cached language hint favors an informative description, then the title. It shows `unknown` when neither is available. Older hints may reflect the title alone. Listing and searching never trigger translation. Check the full text before choosing a reply language.
+Both list and search return a 200-character preview by default. To read a longer request, pass `include_full_descriptions: true` on a small page of results. FeaturePulse estimates the language on its server using the original description. If the result is uncertain, it falls back to a cached language hint or `unknown`. A cached hint may come from the title. Listing and searching never trigger translation. Check the full text before choosing a reply language.
 
 | Tool | Purpose |
 | --- | --- |
@@ -109,6 +119,7 @@ Both list and search return a 200-character preview by default. To read a longer
 | `update_feature_status` | Immediately update one request’s status, priority or public message with write access. |
 | `bulk_update_feature_status` | Preview a change for up to 100 requests with the same status in one project. Confirm the reviewed change with the returned preview ID. |
 | `update_feature_request` | Preview a title or description edit for one eligible request. After approval, repeat the exact proposal with its preview ID to save it. |
+| `bulk_update_feature_requests` | Preview 1–10 distinct text edits. Repeat the ordered `edits` with the returned `preview_id` and only the approved request IDs in `selected_ids`. |
 
 ## Access and support
 
