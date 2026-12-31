@@ -1,8 +1,12 @@
 #!/usr/bin/env node
+import { createRequire } from "node:module";
 import path from "node:path";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { createFeaturePulseServer } from "./tools.js";
 
+const { version }: { version: string } = createRequire(import.meta.url)(
+  "../package.json",
+);
 const FEATUREPULSE_URL =
   process.env.FEATUREPULSE_URL || "https://featurepul.se";
 const API_KEY = process.env.FEATUREPULSE_API_KEY;
@@ -60,6 +64,7 @@ const apiFetch: import("./tools.js").McpApiFetch = async (
 const connection = await apiFetch("/projects");
 const server = createFeaturePulseServer(
   apiFetch,
+  version,
   Array.isArray(connection.scopes) ? connection.scopes : undefined,
 );
 await server.connect(new StdioServerTransport());

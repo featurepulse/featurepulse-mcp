@@ -1,6 +1,6 @@
 {
   "name": "featurepulse-mcp",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "MCP server for FeaturePulse — query feature requests, analyze MRR impact, and manage your roadmap from Claude, Cursor, or any MCP-compatible AI tool",
   "type": "module",
   "bin": {
@@ -12,7 +12,7 @@
     "README.md"
   ],
   "scripts": {
-    "build": "tsc",
+    "build": "node check-version.mjs && tsc",
     "prepublishOnly": "npm run build",
     "dev": "tsx src/index.ts",
     "start": "node dist/index.js"
