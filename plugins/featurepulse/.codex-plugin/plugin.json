@@ -1,6 +1,6 @@
 {
   "name": "featurepulse",
-  "description": "Prioritize feedback, review pending requests one at a time, plan changes and track releases.",
+  "description": "Prioritize feedback, review pending edits individually or in batches, plan changes and track releases.",
   "version": "1.1.0",
   "author": { "name": "FeaturePulse", "url": "https://featurepul.se" },
   "homepage": "https://featurepul.se/integrations/claude-mcp",
@@ -11,7 +11,7 @@
   "interface": {
     "displayName": "FeaturePulse",
     "shortDescription": "Prioritize feature requests",
-    "longDescription": "Compare votes and monthly revenue behind feature requests, turn feedback into an implementation plan, and review which requests a release addressed. Connect a FeaturePulse Enterprise account and choose the projects to share. Review a pending title or description in chat before saving. Editing text and changing status require separate permissions.",
+    "longDescription": "Compare votes and monthly revenue behind feature requests, turn feedback into an implementation plan, and review which requests a release addressed. Connect a FeaturePulse Enterprise account and choose the projects to share. Enable text editing to review up to ten pending requests in chat and save only the edits you choose. Publishing requires separate permission to manage statuses and priorities.",
     "developerName": "FeaturePulse",
     "category": "Productivity",
     "capabilities": ["Read", "Write"],
@@ -29,11 +29,11 @@
   "extensions": {
     "com.openai": {
       "publication": {
-        "release_notes": "The MCP server and both plugins now share one release number, making it easier to check which version is installed.",
+        "release_notes": "Review up to ten edits together and save only the ones you choose. Language hints now use the request description when reliable. Both plugins and the MCP server share version 1.1.0.",
         "translations": {
           "fr-FR": {
             "subtitle": "Priorisez les demandes",
-            "description": "Comparez les votes et les revenus mensuels associés aux demandes, préparez un plan d’implémentation et vérifiez quelles demandes ont été traitées dans une version. Choisissez les projets à partager depuis votre compte FeaturePulse Enterprise. Relisez chaque titre et description avant de confirmer une modification. La révision du texte et le changement de statut nécessitent des autorisations distinctes."
+            "description": "Comparez les votes et les revenus mensuels associés aux demandes, préparez un plan d’implémentation et vérifiez quelles demandes ont été traitées dans une version. Choisissez les projets à partager depuis votre compte FeaturePulse Enterprise. Activez la modification des titres et des descriptions pour relire jusqu’à dix demandes en attente et choisir les modifications à enregistrer. Pour publier une demande, il faut une autorisation distincte de gestion des statuts et des priorités."
           }
         }
       }

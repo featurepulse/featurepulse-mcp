@@ -15,9 +15,9 @@ Resolve the app with `list_projects` and use its `project_id` on every subsequen
 
 ## Apply only approved changes
 
-Use only the FeaturePulse connection the user chose. If an update tool is unavailable or access is denied, show the proposed changes and stop. Never request additional access or ask the user to share secrets.
+Use only the FeaturePulse connection the user chose. Status, priority and public message changes require **Manage statuses and priorities**. If an update tool is unavailable or access is denied, show the proposed changes and stop. Never request additional access or ask the user to share secrets.
 
-For title or description edits, follow the separate per-request review in `prioritize-feedback`. Never put those edits in a status call or treat approval of an edit as permission to publish.
+For title or description edits, follow the separate individual or batch review in `prioritize-feedback`. Never put those edits in a status call or treat approval of an edit as permission to publish.
 
 Only change the requested fields. For example, marking a request as shipped sets `status` to `completed` and leaves `priority` alone. A status change can make a request visible in the app. Flag that effect before approval. A `status_message` is user-facing. Show its exact wording, keep private details out and use `null` only to clear a note deliberately. Omitting a field preserves it.
 

@@ -6,7 +6,7 @@
     {
       "name": "featurepulse",
       "source": "./plugins/featurepulse",
-      "description": "Prioritize feedback, review pending requests one at a time, plan changes and track releases.",
+      "description": "Prioritize feedback, review pending edits individually or in batches, plan changes and track releases.",
       "category": "productivity"
     }
   ]
